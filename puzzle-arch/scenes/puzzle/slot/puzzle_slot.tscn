@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://fk6v20yrvtft"]
+
+[ext_resource type="Script" path="res://scenes/puzzle/slot/puzzle_slot.gd" id="1_slot"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_slot"]
+size = Vector3(1, 0.05, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slot"]
+size = Vector3(1, 0.05, 1)
+
+[node name="PuzzleSlot" type="Node3D"]
+script = ExtResource("1_slot")
+target_piece_id = "floor_01"
+is_occupied = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_slot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_slot")

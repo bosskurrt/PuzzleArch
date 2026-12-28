@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c8x1g3v7b2n5m"]
+
+[ext_resource type="Script" path="res://scenes/puzzle/piece/puzzle_piece.gd" id="1_piece"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_piece"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_piece"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_connector"]
+size = Vector3(0.3, 0.05, 0.3)
+
+[node name="PuzzlePiece" type="Area3D"]
+script = ExtResource("1_piece")
+piece_id = "floor_01"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_piece")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_piece")
+
+[node name="Connectors" type="Node3D" parent="MeshInstance3D"]
+
+[node name="NorthTab" type="MeshInstance3D" parent="MeshInstance3D/Connectors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+mesh = SubResource("BoxMesh_connector")
+
+[node name="SnapPlayer" type="AudioStreamPlayer3D" parent="."]
+
+

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://6l7w310swugu"]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://c8x1g3v7b2n5m" path="res://scenes/puzzle/piece/puzzle_piece.tscn" id="2_piece"]
+[ext_resource type="PackedScene" uid="uid://d9y2h4w8c3o6l" path="res://scenes/puzzle/slot/puzzle_slot.tscn" id="3_slot"]
+
+[node name="Main" type="Node3D" node_paths=PackedStringArray("camera")]
+script = ExtResource("1_main")
+camera = NodePath("Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 10, 10)
+projection = 1
+size = 10.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 0, 0)
+
+[node name="PuzzleSlot" parent="." instance=ExtResource("3_slot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="PuzzleSlot2" parent="." instance=ExtResource("3_slot")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.5, 0, 0)
+target_piece_id = "floor_02"
+
+[node name="PuzzlePiece" parent="." instance=ExtResource("2_piece")]
+transform = Transform3D(-3.61999e-06, 0, -1, 0, 1, 0, 1, 0, -3.61999e-06, -2, 0, 2)
+
+[node name="PuzzlePiece2" parent="." instance=ExtResource("2_piece")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2)
+piece_id = "floor_02"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CompletionLabel" type="Label" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 324)
+theme_override_font_sizes/font_size = 48
+text = "Tebrikler!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+
+
